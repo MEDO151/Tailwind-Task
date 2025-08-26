@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Products</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+      @theme {
+        --color-primary: #437ef7;
+        --color-second: #2b63d9;
+        --color-header: #272d37;
+        --color-p: #5f6d7e;
+        --color-footer: #151b28;
+      }
+      .container {
+        @apply mx-auto px-4;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="fixed bg-white shadow inset-x-0 top-0 z-50">
+      <nav
+        aria-label="Global"
+        class="flex container justify-between items-center py-4 gap-16"
+      >
+        <div>
+          <a href="#">
+            <img src="./imgs/Lookscout-logo.png" alt="" class="h-auto w-auto" />
+          </a>
+        </div>
+        <div class="flex lg:hidden">
+          <button
+            type="button"
+            command="show-modal"
+            commandfor="mobile-menu"
+            class="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-gray-700"
+          >
+            <span class="sr-only">Open main menu</span>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              data-slot="icon"
+              aria-hidden="true"
+              class="size-6"
+            >
+              <path
+                d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </div>
+        <div class="hidden lg:flex lg:gap-x-12 lg:justify-start">
+          <a
+            href="./index.html"
+            class="text-[15px]/[22px] font-[600] text-header"
+            >Home</a
+          >
+          <a
+            href="./product.html"
+            class="text-[15px]/[22px] font-[600] text-header"
+            >Our Products</a
+          >
+          <a href="#" class="text-[15px]/[22px] font-[600] text-header"
+            >Resources</a
+          >
+          <a href="#" class="text-[15px]/[22px] font-[600] text-header"
+            >Contacts</a
+          >
+        </div>
+        <div class="hidden lg:flex lg:flex-1 items-center lg:justify-end">
+          <a
+            href="#"
+            class="py-1 text-primary text-[14px]/[20px] px-3 font-[600]"
+            >Sign Up</a
+          >
+          <a
+            href="#"
+            class="py-[10px] px-[16px] rounded-md bg-primary text-lime-50 text-[14px]/[20px] font-[600]"
+            >Log In</a
+          >
+        </div>
+      </nav>
+      <el-dialog>
+        <dialog id="mobile-menu" class="backdrop:bg-transparent lg:hidden">
+          <div tabindex="0" class="fixed inset-0 focus:outline-none">
+            <el-dialog-panel
+              class="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-white p-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10"
+            >
+              <div class="flex items-center justify-between">
+                <a href="#" class="-m-1.5 p-1.5">
+                  <img src="./assets/imgs/Logo.png" alt="" class="h-8 w-auto" />
+                </a>
+                <button
+                  type="button"
+                  command="close"
+                  commandfor="mobile-menu"
+                  class="-m-2.5 rounded-md p-2.5 text-gray-700"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    data-slot="icon"
+                    aria-hidden="true"
+                    class="size-6"
+                  >
+                    <path
+                      d="M6 18 18 6M6 6l12 12"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div class="mt-6 flow-root">
+                <div class="-my-6 divide-y divide-gray-500/10">
+                  <div class="space-y-2 py-6">
+                    <a
+                      href="#"
+                      class="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-gray-900 hover:bg-gray-50"
+                      >Women’s Health Tune Up</a
+                    >
+                    <a
+                      href="#"
+                      class="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-gray-900 hover:bg-gray-50"
+                      >Features</a
+                    >
+                  </div>
+                  <div class="py-6">
+                    <a
+                      href="#"
+                      class="-mx-3 block rounded-lg px-3 py-2.5 text-base/7 font-semibold text-gray-900 hover:bg-gray-50"
+                      >Find Your Doctor</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </el-dialog-panel>
+          </div>
+        </dialog>
+      </el-dialog>
+    </header>
+    <!-- end navbar -->
+    <!-- blog -->
+    <section class="latest-blog pt-24">
+      <div class="container">
+        <div class="blog__header text-center">
+          <h2 class="text-[2rem] font-[700] text-header">Latest Blog Posts</h2>
+        </div>
+        <div class="pt-16 grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-8">
+          <div>
+            <div>
+              <img src="./imgs/Rectangle 1.png" class="w-full" alt="" />
+            </div>
+            <span
+              class="text-[.875rem]/[1.25rem] mt-4 tracking-[-0.0063rem] font-[500] text-p"
+              >25 Apr 2022
+            </span>
+            <h4
+              class="text-[1.375rem]/[1.875rem] font-[600] mt-2 mb-4 text-header"
+            >
+              Organize your digital assets with a new methodology and there.
+            </h4>
+            <span class="text-primary text-[.9375rem]/[1.375rem] font-[600]"
+              >Learn more <i class="fa-solid fa-arrow-right"></i
+            ></span>
+          </div>
+          <div>
+            <div>
+              <img src="./imgs/Rectangle 1 (1).png" class="w-full" alt="" />
+            </div>
+            <span
+              class="text-[.875rem]/[1.25rem] mt-4 tracking-[-0.0063rem] font-[500] text-p"
+              >25 Apr 2022
+            </span>
+            <h4
+              class="text-[1.375rem]/[1.875rem] font-[600] mt-2 mb-4 text-header"
+            >
+              Organize your digital assets with a new methodology and there.
+            </h4>
+            <span class="text-primary text-[.9375rem]/[1.375rem] font-[600]"
+              >Learn more <i class="fa-solid fa-arrow-right"></i
+            ></span>
+          </div>
+          <div>
+            <div>
+              <img src="./imgs/Rectangle 1 (2).png" class="w-full" alt="" />
+            </div>
+            <span
+              class="text-[.875rem]/[1.25rem] mt-4 tracking-[-0.0063rem] font-[500] text-p"
+              >25 Apr 2022
+            </span>
+            <h4
+              class="text-[1.375rem]/[1.875rem] font-[600] mt-2 mb-4 text-header"
+            >
+              Organize your digital assets with a new methodology and there.
+            </h4>
+            <span class="text-primary text-[.9375rem]/[1.375rem] font-[600]"
+              >Learn more <i class="fa-solid fa-arrow-right"></i
+            ></span>
+          </div>
+          <div>
+            <div>
+              <img src="./imgs/Rectangle 1 (3).png" class="w-full" alt="" />
+            </div>
+            <span
+              class="text-[.875rem]/[1.25rem] mt-4 tracking-[-0.0063rem] font-[500] text-p"
+              >25 Apr 2022
+            </span>
+            <h4
+              class="text-[1.375rem]/[1.875rem] font-[600] mt-2 mb-4 text-header"
+            >
+              Organize your digital assets with a new methodology and there.
+            </h4>
+            <span class="text-primary text-[.9375rem]/[1.375rem] font-[600]"
+              >Learn more <i class="fa-solid fa-arrow-right"></i
+            ></span>
+          </div>
+          <div>
+            <div>
+              <img src="./imgs/Rectangle 1 (4).png" class="w-full" alt="" />
+            </div>
+            <span
+              class="text-[.875rem]/[1.25rem] mt-4 tracking-[-0.0063rem] font-[500] text-p"
+              >25 Apr 2022
+            </span>
+            <h4
+              class="text-[1.375rem]/[1.875rem] font-[600] mt-2 mb-4 text-header"
+            >
+              Organize your digital assets with a new methodology and there.
+            </h4>
+            <span class="text-primary text-[.9375rem]/[1.375rem] font-[600]"
+              >Learn more <i class="fa-solid fa-arrow-right"></i
+            ></span>
+          </div>
+          <div>
+            <div>
+              <img src="./imgs/Rectangle 1 (5).png" class="w-full" alt="" />
+            </div>
+            <span
+              class="text-[.875rem]/[1.25rem] mt-4 tracking-[-0.0063rem] font-[500] text-p"
+              >25 Apr 2022
+            </span>
+            <h4
+              class="text-[1.375rem]/[1.875rem] font-[600] mt-2 mb-4 text-header"
+            >
+              Organize your digital assets with a new methodology and there.
+            </h4>
+            <span class="text-primary text-[.9375rem]/[1.375rem] font-[600]"
+              >Learn more <i class="fa-solid fa-arrow-right"></i
+            ></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

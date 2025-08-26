@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+      integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+      @theme {
+        --color-primary: #437ef7;
+        --color-second: #2b63d9;
+        --color-header: #272d37;
+        --color-p: #5f6d7e;
+        --color-footer: #151b28;
+      }
+      .container {
+        @apply mx-auto px-4;
+      }
+    </style>
+    <title>Lookscout</title>
+  </head>
+  <body>
+    <!-- navbar -->
+    <header class="fixed bg-white shadow inset-x-0 top-0 z-50">
+      <nav
+        aria-label="Global"
+        class="flex container justify-between items-center py-4 gap-16"
+      >
+        <div>
+          <a href="#">
+            <img src="./imgs/Lookscout-logo.png" alt="" class="h-auto w-auto" />
+          </a>
+        </div>
+        <div class="flex lg:hidden">
+          <button
+            type="button"
+            command="show-modal"
+            commandfor="mobile-menu"
+            class="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-gray-700"
+          >
+            <span class="sr-only">Open main menu</span>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              data-slot="icon"
+              aria-hidden="true"
+              class="size-6"
+            >
+              <path
+                d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </div>
+        <div class="hidden lg:flex lg:gap-x-12 lg:justify-start">
+          <a href="#" class="text-[15px]/[22px] font-[600] text-header">Home</a>
+          <a
+            href="./product.html"
+            class="text-[15px]/[22px] font-[600] text-header"
+            >Our Products</a
+          >
+          <a href="#" class="text-[15px]/[22px] font-[600] text-header"
+            >Resources</a
+          >
+          <a href="#" class="text-[15px]/[22px] font-[600] text-header"
+            >Contacts</a
+          >
+        </div>
+        <div class="hidden lg:flex lg:flex-1 items-center lg:justify-end">
+          <a
+            href="#"
+            class="py-1 text-primary text-[14px]/[20px] px-3 font-[600]"
+            >Sign Up</a
+          >
+          <a
+            href="#"
+            class="py-[10px] px-[16px] rounded-md bg-primary text-lime-50 text-[14px]/[20px] font-[600]"
+            >Log In</a
+          >
+        </div>
+      </nav>
+      <el-dialog>
+        <dialog id="mobile-menu" class="backdrop:bg-transparent lg:hidden">
+          <div tabindex="0" class="fixed inset-0 focus:outline-none">
+            <el-dialog-panel
+              class="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-white p-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10"
+            >
+              <div class="flex items-center justify-between">
+                <a href="#" class="-m-1.5 p-1.5">
+                  <img src="./assets/imgs/Logo.png" alt="" class="h-8 w-auto" />
+                </a>
+                <button
+                  type="button"
+                  command="close"
+                  commandfor="mobile-menu"
+                  class="-m-2.5 rounded-md p-2.5 text-gray-700"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    data-slot="icon"
+                    aria-hidden="true"
+                    class="size-6"
+                  >
+                    <path
+                      d="M6 18 18 6M6 6l12 12"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div class="mt-6 flow-root">
+                <div class="-my-6 divide-y divide-gray-500/10">
+                  <div class="space-y-2 py-6">
+                    <a
+                      href="#"
+                      class="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-gray-900 hover:bg-gray-50"
+                      >Women’s Health Tune Up</a
+                    >
+                    <a
+                      href="#"
+                      class="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-gray-900 hover:bg-gray-50"
+                      >Features</a
+                    >
+                  </div>
+                  <div class="py-6">
+                    <a
+                      href="#"
+                      class="-mx-3 block rounded-lg px-3 py-2.5 text-base/7 font-semibold text-gray-900 hover:bg-gray-50"
+                      >Find Your Doctor</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </el-dialog-panel>
+          </div>
+        </dialog>
+      </el-dialog>
+    </header>
+    <!-- end navbar -->
+    <!-- hero -->
+    <section class="hero pt-[10rem] pb-[5.75rem] bg-gray-100">
+      <div class="container">
+        <div class="text-center">
+          <h5 class="text-[.875rem]/[1.25rem] font-[600] text-primary">
+            1% OF THE INDUSTRY
+          </h5>
+          <h1
+            class="font-[700] text-[3.25rem]/[3.75rem] text-header tracking-[-0.0625rem]"
+          >
+            Hype got you here.
+            <br />
+            Stay for the support.
+          </h1>
+        </div>
+      </div>
+    </section>
+    <!-- end hero -->
+    <!-- blog -->
+    <section class="blog py-16">
+      <div class="container">
+        <div class="grid lg:grid-cols-2 grid-cols-1 gap-10">
+          <div class="flex flex-col">
+            <img src="./imgs/Tooltip.png" class="w-full" alt="" />
+            <h2
+              class="text-[1.375rem]/[1.875rem] text-header mt-4 font-[600] tracking-[-0.0625rem]"
+            >
+              Reach your users with new tools.
+            </h2>
+            <p
+              class="text-[1rem]/[1.5rem] font-[400] mt-4 text-p tracking-[-0.0063rem]"
+            >
+              Lorem ipsum dolor sit amet, consectetur adipisicing elit. Delectus
+              praesentium, quo mollitia alias minus repudiandae natus deleniti
+              explicabo sint reprehenderit aliquam eos hic atque omnis eaque
+              officiis corporis distinctio impedit.
+            </p>
+            <span
+              class="text-[.875rem]/[1.25rem] mt-4 tracking-[-0.0063rem] font-[500] text-p"
+              >25 Apr 2022
+            </span>
+          </div>
+          <div class="flex flex-col gap-8">
+            <div class="grid grid-cols-3 gap-6">
+              <div
+                class="sm:aspect-[6/4] aspect-[4/2] sm:col-span-1 col-span-3"
+              >
+                <img
+                  src="./imgs/Container.png"
+                  class="w-full h-full"
+                  alt="Container"
+                />
+              </div>
+              <div class="sm:col-span-2 col-span-3">
+                <h2 class="text-[1.375rem]/[1.875rem] font-[600] text-header">
+                  Faster ways to reach your customer
+                </h2>
+                <p
+                  class="text-[1rem]/[1.5rem] mt- mb-4 text-p tracking-[-0.0063rem] font-[400]"
+                >
+                  Efficiently unleash cross-media information without
+                  cross-media value. Quickly maximize.
+                </p>
+                <span
+                  class="text-[.875rem]/[1.25rem] text-p tracking-[-0.0063rem] font-[500]"
+                  >25 Apr 2022</span
+                >
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-6">
+              <div
+                class="sm:aspect-[6/4] aspect-[4/2] sm:col-span-1 col-span-3"
+              >
+                <img
+                  src="./imgs/Container (1).png"
+                  class="w-full h-full"
+                  alt="Container"
+                />
+              </div>
+              <div class="sm:col-span-2 col-span-3">
+                <h2 class="text-[1.375rem]/[1.875rem] font-[600] text-header">
+                  Revolutionizing the Design Industry
+                </h2>
+                <p
+                  class="text-[1rem]/[1.5rem] mt- mb-4 text-p tracking-[-0.0063rem] font-[400]"
+                >
+                  Efficiently unleash cross-media information without
+                  cross-media value. Quickly maximize.
+                </p>
+                <span
+                  class="text-[.875rem]/[1.25rem] text-p tracking-[-0.0063rem] font-[500]"
+                  >25 Apr 2022</span
+                >
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-6">
+              <div
+                class="sm:aspect-[6/4] aspect-[4/2] sm:col-span-1 col-span-3"
+              >
+                <img
+                  src="./imgs/Container (2).png"
+                  class="w-full h-full"
+                  alt="Container"
+                />
+              </div>
+              <div class="sm:col-span-2 col-span-3">
+                <h2 class="text-[1.375rem]/[1.875rem] font-[600] text-header">
+                  Reach your users with new tools
+                </h2>
+                <p
+                  class="text-[1rem]/[1.5rem] mt- mb-4 text-p tracking-[-0.0063rem] font-[400]"
+                >
+                  Efficiently unleash cross-media information without
+                  cross-media value. Quickly maximize.
+                </p>
+                <span
+                  class="text-[.875rem]/[1.25rem] text-p tracking-[-0.0063rem] font-[500]"
+                  >25 Apr 2022</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end blog -->
+    <!-- subscribe -->
+    <section class="subscribe bg-second">
+      <div class="container">
+        <div class="grid lg:grid-cols-2 grid-cols-1 py-16 lg:gap-20 gap-8">
+          <div>
+            <h2 class="font-[600] text-[2rem]/[2.625rem] text-white">
+              Welcome to your new digital reality that will rock your world.
+            </h2>
+            <p class="mt-6 text-[#b1ccfb]">
+              Let us help you take you from zero to serious business and beyond.
+              Our no-strings attached free trial lets you test our product
+              today.
+            </p>
+          </div>
+          <div class="flex flex-col justify-center">
+            <form class="flex md:flex-row flex-col md:gap-0 gap-2">
+              <input
+                type="email"
+                placeholder="Enter your email"
+                class="bg-white md:rounded-r-[0] md:rounded-l-lg rounded-r-lg rounded-l-lg py-3 px-4 focus:outline-none md:min-w-88 w-full"
+              />
+              <button
+                class="text-white md:rounded-r-lg md:rounded-l-[0] rounded-r-lg rounded-l-lg py-3 px-4.5 bg-primary"
+                type="submit"
+              >
+                Submit
+              </button>
+            </form>
+            <p
+              class="text-[#b1ccfb] mt-2 text-[.875rem]/[1.25rem] tracking-[-0.0063rem]"
+            >
+              Subscribe to our newsletter
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end subscribe -->
+    <!-- Latest Blog -->
+    <section class="latest-blog py-16">
+      <div class="container">
+        <div class="blog__header text-center">
+          <h2 class="text-[2rem] font-[700] text-header">Latest Blog Posts</h2>
+        </div>
+        <div class="pt-16 grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-8">
+          <div>
+            <div>
+              <img src="./imgs/Rectangle 1.png" class="w-full" alt="" />
+            </div>
+            <span
+              class="text-[.875rem]/[1.25rem] mt-4 tracking-[-0.0063rem] font-[500] text-p"
+              >25 Apr 2022
+            </span>
+            <h4
+              class="text-[1.375rem]/[1.875rem] font-[600] mt-2 mb-4 text-header"
+            >
+              Organize your digital assets with a new methodology and there.
+            </h4>
+            <span class="text-primary text-[.9375rem]/[1.375rem] font-[600]"
+              >Learn more <i class="fa-solid fa-arrow-right"></i
+            ></span>
+          </div>
+          <div>
+            <div>
+              <img src="./imgs/Rectangle 1 (1).png" class="w-full" alt="" />
+            </div>
+            <span
+              class="text-[.875rem]/[1.25rem] mt-4 tracking-[-0.0063rem] font-[500] text-p"
+              >25 Apr 2022
+            </span>
+            <h4
+              class="text-[1.375rem]/[1.875rem] font-[600] mt-2 mb-4 text-header"
+            >
+              Organize your digital assets with a new methodology and there.
+            </h4>
+            <span class="text-primary text-[.9375rem]/[1.375rem] font-[600]"
+              >Learn more <i class="fa-solid fa-arrow-right"></i
+            ></span>
+          </div>
+          <div>
+            <div>
+              <img src="./imgs/Rectangle 1 (2).png" class="w-full" alt="" />
+            </div>
+            <span
+              class="text-[.875rem]/[1.25rem] mt-4 tracking-[-0.0063rem] font-[500] text-p"
+              >25 Apr 2022
+            </span>
+            <h4
+              class="text-[1.375rem]/[1.875rem] font-[600] mt-2 mb-4 text-header"
+            >
+              Organize your digital assets with a new methodology and there.
+            </h4>
+            <span class="text-primary text-[.9375rem]/[1.375rem] font-[600]"
+              >Learn more <i class="fa-solid fa-arrow-right"></i
+            ></span>
+          </div>
+          <div>
+            <div>
+              <img src="./imgs/Rectangle 1 (3).png" class="w-full" alt="" />
+            </div>
+            <span
+              class="text-[.875rem]/[1.25rem] mt-4 tracking-[-0.0063rem] font-[500] text-p"
+              >25 Apr 2022
+            </span>
+            <h4
+              class="text-[1.375rem]/[1.875rem] font-[600] mt-2 mb-4 text-header"
+            >
+              Organize your digital assets with a new methodology and there.
+            </h4>
+            <span class="text-primary text-[.9375rem]/[1.375rem] font-[600]"
+              >Learn more <i class="fa-solid fa-arrow-right"></i
+            ></span>
+          </div>
+          <div>
+            <div>
+              <img src="./imgs/Rectangle 1 (4).png" class="w-full" alt="" />
+            </div>
+            <span
+              class="text-[.875rem]/[1.25rem] mt-4 tracking-[-0.0063rem] font-[500] text-p"
+              >25 Apr 2022
+            </span>
+            <h4
+              class="text-[1.375rem]/[1.875rem] font-[600] mt-2 mb-4 text-header"
+            >
+              Organize your digital assets with a new methodology and there.
+            </h4>
+            <span class="text-primary text-[.9375rem]/[1.375rem] font-[600]"
+              >Learn more <i class="fa-solid fa-arrow-right"></i
+            ></span>
+          </div>
+          <div>
+            <div>
+              <img src="./imgs/Rectangle 1 (5).png" class="w-full" alt="" />
+            </div>
+            <span
+              class="text-[.875rem]/[1.25rem] mt-4 tracking-[-0.0063rem] font-[500] text-p"
+              >25 Apr 2022
+            </span>
+            <h4
+              class="text-[1.375rem]/[1.875rem] font-[600] mt-2 mb-4 text-header"
+            >
+              Organize your digital assets with a new methodology and there.
+            </h4>
+            <span class="text-primary text-[.9375rem]/[1.375rem] font-[600]"
+              >Learn more <i class="fa-solid fa-arrow-right"></i
+            ></span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end latest Blog -->
+    <!-- welcome -->
+    <section class="bg-second welcome">
+      <div class="container">
+        <div class="flex flex-col gap-5 py-16 text-white text-center">
+          <h5 class="text-[.875rem]/[1.25rem] font=[600]">
+            1% OF THE INDUSTRY
+          </h5>
+          <h2 class="text-[2rem]/[2.625rem] font-[600]">
+            Welcome to your new digital reality that
+            <br />
+            which will rock your world truly at all.
+          </h2>
+          <a
+            class="py-[10px] px-[16px] rounded-md bg-white text-primary w-fit mx-auto text-[14px]/[20px] font-[600]"
+            href="#"
+            >Sign Up</a
+          >
+        </div>
+      </div>
+    </section>
+    <!-- end welcome -->
+    <!-- footer -->
+    <footer class="footer py-16 bg-footer">
+      <div class="container">
+        <div class="grid md:grid-cols-5 grid-cols-2">
+          <div class="md:col-span-2 col-span-5 flex flex-col gap-4 text-white">
+            <div class="logo">
+              <img src="./imgs/Lookscout.png" alt="Lookscout Logo" />
+            </div>
+            <p class="md:w-[60%] w-[100%]">
+              Generate outside the box thinking with the possibility to targtet
+              the low.
+            </p>
+            <form class="flex md:w-fit w-full">
+              <input
+                type="email"
+                placeholder="Enter your email"
+                class="bg-[#2E3545] rounded-l-lg py-3 px-4 focus:outline-none"
+              />
+              <button
+                class="text-white rounded-r-lg py-3 px-4.5 bg-primary"
+                type="submit"
+              >
+                Submit
+              </button>
+            </form>
+          </div>
+          <div class="md:mt-0 mt-4">
+            <h4 class="text-white mb-6">Why Choose Us?</h4>
+            <ul class="flex flex-col gap-3 text-[#A5ACBA]">
+              <li><a href="#">Scale</a></li>
+              <li><a href="#">Solutions</a></li>
+              <li><a href="#">Our Competition</a></li>
+              <li><a href="#">Channels</a></li>
+              <li><a href="#">Events</a></li>
+              <li><a href="#">Watch the Demo</a></li>
+            </ul>
+          </div>
+          <div class="md:mt-0 mt-4">
+            <h4 class="text-white mb-6">Company</h4>
+            <ul class="flex flex-col gap-3 text-[#A5ACBA]">
+              <li><a href="#">Leadership</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Investor Relations</a></li>
+              <li><a href="#">Media Kit</a></li>
+            </ul>
+          </div>
+          <div class="md:mt-0 mt-4">
+            <h4 class="text-white mb-6">Resources</h4>
+            <ul class="flex flex-col gap-3 text-[#A5ACBA]">
+              <li><a href="#">Community</a></li>
+              <li><a href="#">Events</a></li>
+              <li><a href="#">Help Center</a></li>
+              <li><a href="#">Partners</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom text-center mt-16 text-[#A5ACBA]">
+        <p>© 2023 Lookscout. All Rights Reserved.</p>
+      </div>
+    </footer>
+    <!-- end footer -->
+  </body>
+</html>
